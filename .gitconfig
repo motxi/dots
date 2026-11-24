@@ -10,10 +10,10 @@
     local = yellow
 
 [color "diff"]
-    new = yellow
-    old = brightblack
+    new = "#7f9a65"
+    old = "#c07070"
 
 [color "status"]
-    added = yellow
-    changed = brightblack
+    added = "#7f9a65"
+    changed = "#c07070"
 

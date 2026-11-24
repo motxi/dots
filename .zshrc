@@ -93,6 +93,8 @@ _command_exists shellcheck && alias sc="shellcheck \
     --exclude SC1090,SC1091,SC2034 \
     --severity style"
 
+export EZA_COLORS="uu=37:gu=37"
+
 export FZF_DEFAULT_OPTS=" \
     --color=bg:#141414,fg:#8c8c8c,hl:#e0c341 \
     --color=bg+:#3d3d3d,fg+:#d0d0d0,hl+:#e0c341 \
@@ -106,5 +108,6 @@ export FZF_DEFAULT_OPTS=" \
     --marker='+'"
 
 source <(fzf --zsh) || true
+source /usr/share/nvm/init-nvm.sh || true
 eval "$(zoxide init zsh --cmd cd || true)"
 

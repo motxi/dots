@@ -1,5 +1,7 @@
 set $mod Mod1
 
+include ~/.config/i3/i3.conf.d/variables.conf
+
 include ~/.config/i3/i3.conf.d/colors.conf
 include ~/.config/i3/i3.conf.d/styles.conf
 
@@ -7,6 +9,5 @@ include ~/.config/i3/i3.conf.d/bars.conf
 include ~/.config/i3/i3.conf.d/binds.conf
 include ~/.config/i3/i3.conf.d/execs.conf
 include ~/.config/i3/i3.conf.d/rules.conf
-include ~/.config/i3/i3.conf.d/variables.conf
 include ~/.config/i3/i3.conf.d/workspaces.conf
 
