@@ -30,15 +30,19 @@ open = [
 [open]
 
 rules = [
-    { mime = "text/*", use = "edit" },
+    { url = "*.html", use = [ "open", "edit" ] },
+
     { mime = "video/*", use = "play" },
 
-    { url = "config", use = "edit" },
+    # Binaries go to the desktop default app.
+    { mime = "{image,audio,font}/*", use = "open" },
+    { mime = "application/{octet-stream,x-iso9660-image}", use = "open" },
+    { mime = "application/{x-executable,x-pie-executable,x-sharedlib,x-object}", use = "open" },
+    { mime = "application/{x-archive,zip,gzip,x-tar,x-7z-compressed,vnd.rar,x-rar,zstd,x-xz,x-bzip2}", use = "open" },
+    { mime = "application/{pdf,epub+zip}", use = "open" },
+    { mime = "application/vnd.*", use = "open" },
 
-    { url = "*.sh", use = "edit" },
-    { url = "*.conf", use = "edit" },
-    { url = "*.json", use = "edit" },
-    { url = "*.toml", use = "edit" },
-    { url = "*.html", use = [ "open", "edit" ] },
+    # Everything else opens with Neovim.
+    { url = "*", use = "edit" },
 ]
 

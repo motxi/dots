@@ -1,5 +1,6 @@
 [[mgr.prepend_keymap]]
-on = "<C-g>"
-run = 'shell -- rofi -theme docu -show filebrowser -filebrowser-command "ya emit reveal" -filebrowser-directory "$(pwd)"'
-desc = "Grid view"
+
+on = ["c", "i"]
+run = 'shell -- xclip -selection clipboard -t image/png -i "%h"'
+desc = "Copy image to clipboard"
 

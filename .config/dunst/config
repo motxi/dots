@@ -12,7 +12,7 @@
     width = 300
     height = (0, 300)
 
-    origin = top-right
+    origin = bottom-right
     offset = (25, 50)
 
     scale = 0
