@@ -1,5 +1,3 @@
-#! /usr/bin/env bash
-
 export PATH="${HOME}/.scripts:${HOME}/.local/bin:${HOME}/bin:${PATH}"
 
 export HISTFILE="${HOME}/.zhistory"
@@ -107,7 +105,7 @@ export FZF_DEFAULT_OPTS=" \
     --pointer='>' \
     --marker='+'"
 
-source <(fzf --zsh) || true
 source /usr/share/nvm/init-nvm.sh || true
-eval "$(zoxide init zsh --cmd cd || true)"
+_command_exists fzf && source <(fzf --zsh)
+_command_exists zoxide && eval "$(zoxide init zsh --cmd cd)"
 

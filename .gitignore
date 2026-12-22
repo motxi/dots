@@ -10,7 +10,9 @@
 !.zshrc
 !.zprofile
 
+!.screenlayout/
 !.scripts/
+
 !.config/
 /.config/*
 
@@ -28,6 +30,7 @@
 !.config/rofi/
 !.config/wireplumber/
 !.config/yazi/
+!.config/yt-dlp/
 !.config/user-dirs.dirs
 !.config/user-dirs.locale
 

@@ -1,0 +1,20 @@
+# --cookies-from-browser firefox
+
+-P ~/Videos
+-o "%(id)s.%(ext)s"
+--exec 'f=%(filepath)q; mv -n -- "$f" "$(dirname -- "$f")/$(md5sum -- "$f" | cut -c1-12).${f##*.}"'
+
+-f "bv*+ba/b"
+--merge-output-format mp4
+
+--sub-langs "ja.*,en.*"
+--embed-subs
+--embed-metadata
+--embed-chapters
+--embed-thumbnail
+
+--sponsorblock-mark all
+
+-N 4
+--no-mtime
+

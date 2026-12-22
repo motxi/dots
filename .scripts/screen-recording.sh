@@ -1,8 +1,6 @@
 #! /usr/bin/env bash
 
 DIR="${HOME}/Videos/screen"
-FORMAT='%F_%H%M%S.mp4'
-
 mkdir --parents "${DIR}"
 
 PID_FILE="${XDG_RUNTIME_DIR:-/tmp}/screen_recording.pid"
@@ -17,7 +15,10 @@ if [[ -f "${PID_FILE}" ]] && kill -0 "$(cat "${PID_FILE}")" 2> /dev/null; then
     exit 0
 fi
 
-RESOLUTION=$(xrandr | awk '/\*/ {print $1; exit}')
+# Primary monitor geometry, e.g. 2560x1440+0+710.
+GEOMETRY=$(xrandr | awk '/ primary / {print $4; exit}')
+RESOLUTION=${GEOMETRY%%+*}
+OFFSET=${GEOMETRY#*+}
 AUDIO_SINK="$(pactl get-default-sink).monitor"
 OUTPUT="${DIR}/$(date +%F_%H%M%S).mp4"
 
@@ -32,7 +33,7 @@ ffmpeg_command=(
     -f x11grab                                          # Capture an X11 display.
     -framerate 30                                       # Capture 30 frames per second.
     -video_size "${RESOLUTION}"                         # Capture the full screen size.
-    -i "${DISPLAY:-:0}"                                 # Use the current X display.
+    -i "${DISPLAY:-:0}+${OFFSET/+/,}"                   # Start at the primary monitor's corner.
 
     -thread_queue_size 1024                             # Enlarge the audio input buffer.
     -f pulse                                            # Read audio through the Pulse layer.
@@ -56,7 +57,7 @@ fi
 # Encoding and Output
 ffmpeg_command+=(
     -c:v libx264                                        # Encode the video as H.264.
-    -preset medium                                      # Favor speed over compression.
+    -preset medium                                      # Balance speed and compression.
     -crf 26                                             # Set the quality, where lower is better.
     -pix_fmt yuv420p                                    # Stay compatible with most players.
 
