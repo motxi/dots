@@ -1,10 +1,12 @@
-# --cookies-from-browser firefox
+--cookies-from-browser firefox
 
--P ~/Videos
--o "%(id)s.%(ext)s"
---exec 'f=%(filepath)q; mv -n -- "$f" "$(dirname -- "$f")/$(md5sum -- "$f" | cut -c1-12).${f##*.}"'
+--paths ~/Videos
+--output "%(id)s.%(ext)s"
 
--f "bv*+ba/b"
+# After each download, rename the file to the first 12 characters of its MD5 hash.
+--exec 'f=%(filepath)q; mv -n "$f" "$(dirname "$f")/$(md5sum "$f" | cut -c1-12).${f##*.}"'
+
+--format "bv*+ba/b"
 --merge-output-format mp4
 
 --sub-langs "ja.*,en.*"
@@ -13,8 +15,12 @@
 --embed-chapters
 --embed-thumbnail
 
+# Add SponsorBlock segments as chapters without cutting them out.
 --sponsorblock-mark all
 
--N 4
+# Download 4 pieces at once (only for sites that serve video in chunks).
+--concurrent-fragments 4
+
+# Keep the file date as the download time, not the upload date.
 --no-mtime
 

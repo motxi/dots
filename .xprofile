@@ -4,3 +4,7 @@ export XMODIFIERS=@im=fcitx
 
 export QT_QPA_PLATFORMTHEME=qt6ct
 
+export DRI_PRIME=1
+
+systemctl --user import-environment DRI_PRIME
+
